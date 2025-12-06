@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DroneShading | Drone-Based Greenhouse Shading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #2c9c5f;
+      --dark-green: #1f7a4b;
+      --blue: #1e73be;
+      --grey: #f5f7fa;
+      --text: #1f2933;
+      --muted: #52606d;
+      --glass: #d8e1e8;
+      --card: #ffffff;
+      --accent: #71c2ff;
+      font-size: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--dark-green);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--dark-green); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--green), var(--blue));
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(47, 167, 112, 0.25);
+    }
+
+    .btn-secondary {
+      background: #e8f5ee;
+      color: var(--dark-green);
+      border: 1px solid #d4ebdc;
+    }
+
+    .section {
+      padding: 80px 20px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(28, 115, 190, 0.08), rgba(44, 156, 95, 0.08));
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(113, 194, 255, 0.2), transparent 30%),
+                  radial-gradient(circle at 80% 0%, rgba(44, 156, 95, 0.18), transparent 32%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin: 0 0 16px;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0f7ff;
+      color: #0f4c81;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-card img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      height: 220px;
+      background: var(--glass);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      background: #f7fafc;
+      border-radius: 999px;
+      font-weight: 600;
+      color: #0f4c81;
+      border: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #e8f5ee;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      color: var(--dark-green);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      color: #0f172a;
+    }
+
+    h3 { margin: 0 0 8px; color: #0f172a; }
+
+    .muted { color: var(--muted); }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fbfd;
+      color: #0f2d4a;
+      border: 1px solid #e5e7eb;
+      font-weight: 600;
+    }
+
+    .list span {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      background: #e8f5ee;
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+
+    .wide-card {
+      background: linear-gradient(120deg, rgba(44, 156, 95, 0.08), rgba(30, 115, 190, 0.08));
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid #d6e6f5;
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    label { font-weight: 600; color: #0f172a; display: inline-block; margin-bottom: 6px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d9e2ec;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(30, 115, 190, 0.12);
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      background: #f4f8fb;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .stat-card strong { font-size: 1.4rem; color: #0f172a; }
+
+    .cta-section {
+      text-align: center;
+      display: grid;
+      gap: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial {
+      border-radius: 16px;
+      padding: 16px;
+      background: #f8fbfd;
+      border: 1px solid #e5e7eb;
+    }
+
+    .faq details {
+      border: 1px solid #e5e7eb;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .faq summary { font-weight: 700; color: #0f172a; cursor: pointer; }
+
+    footer {
+      background: #0f2d4a;
+      color: #e2ecf4;
+      padding: 40px 20px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .footer-grid a { color: #e2ecf4; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 600;
+    }
+
+    .mini-grid { display: grid; gap: 10px; }
+
+    @media (max-width: 720px) {
+      .nav { padding: 12px 16px; }
+      .hero { padding-top: 40px; }
+      .section { padding: 64px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">DroneShading</div>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#booking">Pre-book</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="#booking">Book 2025</a>
+    </div>
+  </header>
+
+  <section class="hero section" id="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="tagline">Netherlands · Westland · Free-to-fly zones</div>
+        <h1>Drone-Based Greenhouse Shading — Faster, Safer, More Uniform.</h1>
+        <p>We apply ReduSol, ReduHeat, ReduFuse and other shading coatings using advanced spray drones. Serving Westland and all free-to-fly zones across the Netherlands.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#booking">Book Your Shading Slot 2025</a>
+          <a class="btn btn-secondary" href="#contact">Get Pricing</a>
+        </div>
+        <div class="pill-list" style="margin-top:18px;">
+          <div class="pill">Uniform coverage</div>
+          <div class="pill">Up to 60% faster</div>
+          <div class="pill">No ladders or lifts</div>
+          <div class="pill">Deposit-friendly</div>
+        </div>
+        <div class="stats" style="margin-top:24px;">
+          <div class="stat-card"><strong>1st</strong><br/>Drone shading company in NL</div>
+          <div class="stat-card"><strong>20–30 min</strong><br/>Per hectare coating time</div>
+          <div class="stat-card"><strong>100%</strong><br/>Roof-safe, no foot traffic</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=900&q=80" alt="Greenhouse aerial" />
+        <h3>Precision spray patterns</h3>
+        <p class="muted">Our drone keeps constant height, flow rate, and overlap to achieve a smooth ReduSystems layer with less product waste.</p>
+        <div class="pill-list">
+          <div class="pill">Tomato</div>
+          <div class="pill">Cucumber</div>
+          <div class="pill">Bell pepper</div>
+          <div class="pill">Ornamentals</div>
+          <div class="pill">Strawberries</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">1</div>
+        <h3>Book your slot</h3>
+        <p class="muted">Tell us your greenhouse size, crop type, and preferred month. We confirm fly-zone eligibility fast.</p>
+      </div>
+      <div class="card">
+        <div class="icon">2</div>
+        <h3>We spray by drone</h3>
+        <p class="muted">Optimized flight lines, calibrated nozzles, and consistent altitude give an even, repeatable coating.</p>
+      </div>
+      <div class="card">
+        <div class="icon">3</div>
+        <h3>Zero hassle</h3>
+        <p class="muted">No painters on the roof, no lifts, no slippery glass. You keep production running while we spray above.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits" style="background: var(--grey);">
+    <div class="grid" style="max-width: 1100px;">
+      <div class="wide-card">
+        <h2>Why Drone Shading?</h2>
+        <p class="muted">Precision, speed, and safety for Dutch greenhouse growers.</p>
+        <ul class="list">
+          <li><span>✓</span>Uniform coverage — constant height & flow rate</li>
+          <li><span>✓</span>Up to 60% faster than manual operators</li>
+          <li><span>✓</span>No workers on the roof — safer and no glass damage</li>
+          <li><span>✓</span>Lower labour cost — no lifts, ladders, or contractors</li>
+          <li><span>✓</span>Flexible timing — quick response when sun arrives</li>
+          <li><span>✓</span>Precise mixing and application with calibrated nozzles</li>
+          <li><span>✓</span>Minimal disruption — drone operates above the greenhouse</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking">
+    <div class="grid" style="max-width: 1100px;">
+      <div class="wide-card">
+        <h2>Reserve Your Shading Slot for 2025</h2>
+        <p class="muted">Spring and early summer are peak season. Growers book weeks in advance. To secure your spot, place a fully refundable deposit. You only pay the full amount after service.</p>
+        <form class="form-grid">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Full name" required />
+          </div>
+          <div>
+            <label for="company">Company</label>
+            <input id="company" name="company" placeholder="Grower / greenhouse name" required />
+          </div>
+          <div>
+            <label for="area">Greenhouse area (ha)</label>
+            <input id="area" name="area" type="number" min="0" step="0.1" placeholder="e.g. 4.5" required />
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <input id="location" name="location" placeholder="Town / postcode" required />
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+31 6 ..." required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="month">Preferred month</label>
+            <select id="month" name="month" required>
+              <option value="">Select month</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+            </select>
+          </div>
+          <div>
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" placeholder="Crop type, glass type, access notes..."></textarea>
+            <label class="check-row"><input type="checkbox" id="callback" name="callback" /> I want a call-back</label>
+          </div>
+          <div style="grid-column: 1 / -1; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <button type="submit" class="btn btn-primary">Reserve Slot</button>
+            <span class="muted">Fully refundable deposit · Priority scheduling</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--grey);" id="safety">
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="icon">CO₂</div>
+        <h3>Lower emissions</h3>
+        <p class="muted">Drones replace lifts and tractors, reducing fuel and transport during shading season.</p>
+      </div>
+      <div class="card">
+        <div class="icon">EU</div>
+        <h3>Safe & compliant</h3>
+        <p class="muted">We comply with EASA rules and only fly in free-to-fly zones. No one steps on your roof.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✔</div>
+        <h3>Greenhouse-safe</h3>
+        <p class="muted">All applied products are greenhouse-safe. No glass breakage risk and minimal overspray.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="grid" style="max-width: 1100px;">
+      <div class="wide-card">
+        <h2>Service Area</h2>
+        <p class="muted">Westland and surrounding free-to-fly zones.</p>
+        <div class="form-grid">
+          <div class="card">
+            <h3>Westland core</h3>
+            <p class="muted">Naaldwijk, Honselersdijk, De Lier, Kwintsheul, Monster.</p>
+          </div>
+          <div class="card">
+            <h3>Regional</h3>
+            <p class="muted">Rotterdam region, North Holland, Flevoland — only free-to-fly zones.</p>
+          </div>
+          <div class="card">
+            <h3>Custom checks</h3>
+            <p class="muted">We pre-check your coordinates and advise if exemptions are required.</p>
+          </div>
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <a class="btn btn-secondary" href="#contact">Check if Your Greenhouse Is Eligible</a>
+          <span class="muted">Share your location; we reply with a go/no-go within 24h.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--grey);" id="testimonials">
+    <div class="grid" style="max-width: 1100px;">
+      <h2>Grower Feedback</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <h3>Tomato grower</h3>
+          <p class="muted">“Great coverage, fast service, and no roof workers needed. We stayed focused on harvesting.”</p>
+        </div>
+        <div class="testimonial">
+          <h3>Cucumber grower</h3>
+          <p class="muted">“Uniform layer, less downtime, and we could book the slot exactly when sun pressure increased.”</p>
+        </div>
+        <div class="testimonial">
+          <h3>Floriculture grower</h3>
+          <p class="muted">“No ladders, no lifts, just drones above the glass. Professional communication throughout.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="grid" style="max-width: 1000px;">
+      <h2>FAQ</h2>
+      <div class="faq" style="display: grid; gap: 10px;">
+        <details open>
+          <summary>How long does shading take per hectare?</summary>
+          <p class="muted">Typically 20–30 minutes per hectare depending on wind, roof layout, and coating density.</p>
+        </details>
+        <details>
+          <summary>Can drones apply all ReduSystems products?</summary>
+          <p class="muted">Yes, including ReduSol, ReduHeat, ReduFuse, with correct dilution and flow rate for each product.</p>
+        </details>
+        <details>
+          <summary>Do you work in restricted airspace?</summary>
+          <p class="muted">We only operate in free-to-fly zones. If you are near an airport, we will advise alternative options.</p>
+        </details>
+        <details>
+          <summary>Do I pay now?</summary>
+          <p class="muted">Only a small refundable deposit to reserve spring time slots. Full payment is after service.</p>
+        </details>
+        <details>
+          <summary>When is shading normally done?</summary>
+          <p class="muted">March–June for most crops, with touch-ups later in summer if light levels demand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--grey);" id="contact">
+    <div class="cta-section">
+      <h2>Ready to plan your shading?</h2>
+      <p class="muted">Share your greenhouse area and location. We confirm flight eligibility, send pricing, and reserve your slot.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+        <a class="btn btn-primary" href="#booking">Book 2025</a>
+        <a class="btn btn-secondary" href="mailto:hallo@droneshading.nl">Email us</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="mini-grid">
+        <div class="badge">DroneShading · NL</div>
+        <p>Drone-applied greenhouse shading for Westland and free-to-fly zones across the Netherlands.</p>
+      </div>
+      <div class="mini-grid">
+        <h3>About</h3>
+        <a href="#hero">Company</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#service">Service area</a>
+      </div>
+      <div class="mini-grid">
+        <h3>Contact</h3>
+        <a href="mailto:hallo@droneshading.nl">hallo@droneshading.nl</a>
+        <a href="tel:+31612345678">+31 6 1234 5678</a>
+        <a href="https://wa.me/31612345678" target="_blank" rel="noreferrer">WhatsApp</a>
+        <span>KVK 12345678</span>
+      </div>
+      <div class="mini-grid">
+        <h3>Quick actions</h3>
+        <a class="btn btn-secondary" href="#booking" style="width: fit-content;">Reserve slot</a>
+        <a class="btn btn-primary" href="#contact" style="width: fit-content;">Get pricing</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
